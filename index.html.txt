@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aravindh ❤️ Priya</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    overflow:hidden;
+}
+
+/* Loading Screen */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    z-index:9999;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    position:relative;
+    animation:fade 0.7s;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    margin:10px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{ background:#eee; }
+
+.hidden{ display:none; }
+
+img{
+    width:100%;
+    border-radius:15px;
+}
+
+h2,h3{ color:#ff4d6d; }
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:red;
+    top:0;
+    animation:fall 3s linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Loading your surprise Priya ❤️</div>
+
+<audio autoplay loop>
+<source src="tamil-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- PASSWORD -->
+<div class="card hidden" id="login">
+    <h2>Enter Our Special Date ❤️</h2>
+    <input type="password" id="pass" placeholder="DDMMYYYY">
+    <br><br>
+    <button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="card hidden" id="proposal">
+    <h2>Priya ❤️</h2>
+    <p>Will you be mine forever?</p>
+    <button class="yes" onclick="yesClicked()">YES ❤️</button>
+    <button class="no" onclick="moveNo(this)">NO 💔</button>
+</div>
+
+<!-- MENU -->
+<div class="card hidden" id="menu">
+    <h3>Aravindh's Surprise 🎁</h3>
+    <button onclick="showPage('memories')">Our Memories</button>
+    <button onclick="showPage('letter')">Love Letter</button>
+    <button onclick="showPage('menu')">Back</button>
+</div>
+
+<!-- MEMORIES -->
+<div class="card hidden" id="memories">
+    <h3>Our Beautiful Moments ❤️</h3>
+    <img id="slide" src="photo1.jpg">
+    <br>
+    <button onclick="prev()">⬅</button>
+    <button onclick="next()">➡</button>
+    <br>
+    <button onclick="showPage('menu')">Back</button>
+</div>
+
+<!-- LETTER -->
+<div class="card hidden" id="letter">
+    <h3>My Dear Priya 💌</h3>
+    <p>
+    You are my happiness, my peace, my forever.
+    Every day with you feels magical.
+    I am lucky to love you.
+    </p>
+    <h2>Love You ❤️</h2>
+    <p>– Aravindh</p>
+    <button onclick="showPage('menu')">Back</button>
+</div>
+
+</div>
+
+<script>
+
+/* Loading */
+setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    showPage("login");
+},3000);
+
+/* Password */
+function checkPass(){
+    var password="14022024"; // Change anniversary
+    if(document.getElementById("pass").value===password){
+        showPage("proposal");
+    }else{
+        alert("Wrong date 😜 Try again!");
+    }
+}
+
+/* Navigation */
+function showPage(id){
+    let pages=document.querySelectorAll(".card");
+    pages.forEach(p=>p.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+/* Move NO */
+function moveNo(btn){
+    btn.style.position='absolute';
+    btn.style.top=Math.random()*70+'%';
+    btn.style.left=Math.random()*70+'%';
+}
+
+/* Slideshow */
+var images=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"];
+var index=0;
+
+function next(){
+    index=(index+1)%images.length;
+    document.getElementById("slide").src=images[index];
+}
+
+function prev(){
+    index=(index-1+images.length)%images.length;
+    document.getElementById("slide").src=images[index];
+}
+
+/* YES CLICKED */
+function yesClicked(){
+    showFireworks();
+    showPage("menu");
+}
+
+/* Confetti Fireworks */
+function showFireworks(){
+    for(let i=0;i<100;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background="hsl("+Math.random()*360+",100%,50%)";
+        c.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},600);
+
+</script>
+
+</body>
+</html>
